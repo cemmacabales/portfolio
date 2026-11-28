@@ -6,7 +6,7 @@ Source for **[cemmacabales.com](https://cemmacabales.com/)**, the portfolio of C
 
 ## On the site
 
-- **[Centient](https://beta.centient.work)**: a human-feedback platform for AI teams that pays contributors in USDC on Stellar. $5,000 Instawards grant.
+- **[Centient](https://beta.centient.work)**: a human-feedback platform for AI teams that pays contributors in USDC on Stellar. $10,000 in Instawards grants across two sprints.
 - **Research**: [kidney abnormality segmentation in CT](https://doi.org/10.1109/ICIPCN67432.2026.11438968) (IEEE ICIPCN 2026) and [a RAG assistant for the 2024 ESC atrial fibrillation guidelines](https://doi.org/10.1109/CSPA68262.2026.11517831) (IEEE CSPA 2026, first author).
 - **Pink Raft**: no-code payment flows on Stellar. 1st runner-up, Stellar Hackathon.
 - Experience, education, the tools he reaches for, and an assistant that answers questions about his work.

@@ -6,7 +6,7 @@ The full portfolio is one page: https://cemmacabales.com/ . Longer stories behin
 
 ## Projects
 
-- [Centient](https://beta.centient.work): A human-feedback platform for AI teams. Contributors compare two AI answers, say why one is better, and are paid in USDC on Stellar as soon as the answer is accepted. Won a $5,000 Instawards grant. Next.js, TypeScript, PostgreSQL, Stellar. [Source](https://github.com/cemmacabales/centient)
+- [Centient](https://beta.centient.work): A human-feedback platform for AI teams. Contributors compare two AI answers, say why one is better, and are paid in USDC on Stellar as soon as the answer is accepted. Funded by two Stellar Instawards grants, $10,000 in all. Next.js, TypeScript, PostgreSQL, Stellar. [Source](https://github.com/cemmacabales/centient)
 - Deni: A medication tracker for iPhone, out now on the App Store (https://apps.apple.com/us/app/deni-medication-tracker/id6821553110). The day's doses sit on one pearl foil pack under a sky that follows the time of day, with lock-screen reminders, a mood and symptom journal, and a one-page weekly report for a doctor. Everything stays on the phone. React Native, Expo, TypeScript, SQLite. [The story](https://cemmacabales.com/blog/deni/)
 - [Edge Exercise Coach](https://github.com/cemmacabales/pose_est_v2): Classifies exercises and grades form in real time on a Raspberry Pi 5, using BlazePose landmarks and a dual-head LSTM trained on 451,638 augmented 30-frame windows, with a RAG chat that explains what to fix.
 - [AF Guideline Assistant](https://doi.org/10.1109/CSPA68262.2026.11517831): Answers clinical questions from the 2024 ESC atrial fibrillation guidelines with MedCPT embeddings, FAISS search, and BGE reranking over three quantized open models (Llama 3, Phi-3, Qwen3). Published at IEEE CSPA 2026. [Source](https://github.com/cemmacabales/AFIB)
@@ -27,7 +27,7 @@ The full portfolio is one page: https://cemmacabales.com/ . Longer stories behin
 
 ## Experience
 
-- Lead Developer, Artisam Labs (contract), September 2026 to present: leads the build of Centient.
+- Lead Developer, Artisam Labs (contract), September 2026 to present: leads the build of Centient through two Instawards sprints.
 - Software Engineering Intern, The BLOKC (Blocklabs Inc.), April to June 2026: led a 5-intern pod across three products, ran security QA on a learning management system, and built a multi-provider LLM adapter and an on-chain payout system on Stellar.
 
 ## Contact

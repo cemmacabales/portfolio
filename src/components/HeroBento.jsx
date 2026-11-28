@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion' // eslint-disable-line no-unused-vars
-import { ArrowUpRight, ArrowDown, ArrowRight, Github, Smartphone, Pause, Play } from 'lucide-react'
+import { ArrowUpRight, ArrowDown, ArrowRight, Github, Smartphone, Trophy, Pause, Play } from 'lucide-react'
 import ShapeWaves from './ShapeWaves'
 import HeroDesk from './HeroDesk'
 import AssistantTile from './AssistantTile'
@@ -171,10 +171,15 @@ function Portrait({ theme }) {
   )
 }
 
-/* ── Deni: the app on an iPhone, one screen at a time ────────── */
+/* ── Featured: the product, one screen at a time ────────────── */
 const SLIDE = 3.2
 
-function PhoneReel({ screens }) {
+// Each frame's screenshots: their pixel size, for the width/height hints.
+const SHOT_SIZE = { browser: [1600, 1073], phone: [800, 1738] }
+
+// `device` is 'browser' (a window bleeding off the corner) or 'phone' (an
+// iPhone centered on a sky that follows the screen).
+function FeaturedReel({ screens, device, url, name }) {
   const ref = useRef(null)
   const inView = useInView(ref, { amount: 0.35 })
   const reduce = useReducedMotion()
@@ -191,60 +196,81 @@ function PhoneReel({ screens }) {
   const playing = reduce ? toggled : !toggled
   const running = booted && playing && inView && pageVisible && !hovered
   const count = screens.length
+  const [shotWidth, shotHeight] = SHOT_SIZE[device]
+
+  const shots =
+    load &&
+    screens.map((screen, i) => {
+      // 0 is showing, count - 1 just left (exits left), the rest wait on the right.
+      const offset = (i - index + count) % count
+      const state =
+        offset === 0
+          ? { opacity: 1, x: '0%', filter: 'blur(0px)' }
+          : offset === count - 1
+            ? { opacity: 0, x: '-7%', filter: 'blur(6px)' }
+            : { opacity: 0, x: '7%', filter: 'blur(6px)' }
+      return (
+        <motion.img
+          key={screen.src}
+          src={screen.src}
+          srcSet={screen.srcSet}
+          sizes={REEL_SIZES[device]}
+          alt={offset === 0 ? screen.alt : ''}
+          aria-hidden={offset !== 0}
+          className="reel-shot"
+          width={shotWidth}
+          height={shotHeight}
+          loading="lazy"
+          decoding="async"
+          initial={false}
+          animate={state}
+          transition={{ duration: 0.7, ease: EASE }}
+        />
+      )
+    })
 
   return (
     <div
       ref={ref}
-      className="featured-visual"
+      className={`featured-visual is-${device}`}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
     >
-      {/* The sky behind the phone follows the screen, as the app's does with the hour. */}
-      <div className="reel-skies" aria-hidden="true">
-        {screens.map((screen, i) => (
-          <span
-            key={screen.src}
-            className="reel-sky"
-            style={{ backgroundImage: screen.sky, opacity: i === index ? 1 : 0 }}
-          />
-        ))}
-      </div>
-
-      <div className="reel-phone">
-        <div className="reel-frame">
-          <div className="reel-screen">
-            {load && screens.map((screen, i) => {
-              // 0 is showing, count - 1 just left (exits left), the rest wait on the right.
-              const offset = (i - index + count) % count
-              const state =
-                offset === 0
-                  ? { opacity: 1, x: '0%', filter: 'blur(0px)' }
-                  : offset === count - 1
-                    ? { opacity: 0, x: '-7%', filter: 'blur(6px)' }
-                    : { opacity: 0, x: '7%', filter: 'blur(6px)' }
-              return (
-                <motion.img
-                  key={screen.src}
-                  src={screen.src}
-                  srcSet={screen.srcSet}
-                  sizes={REEL_SIZES}
-                  alt={offset === 0 ? screen.alt : ''}
-                  aria-hidden={offset !== 0}
-                  className="reel-shot"
-                  width="800"
-                  height="1738"
-                  loading="lazy"
-                  decoding="async"
-                  initial={false}
-                  animate={state}
-                  transition={{ duration: 0.7, ease: EASE }}
-                />
-              )
-            })}
-            <span className="reel-island" aria-hidden="true" />
+      {device === 'phone' ? (
+        <>
+          {/* The sky behind the phone follows the screen, as the app's does with the hour. */}
+          <div className="reel-skies" aria-hidden="true">
+            {screens.map((screen, i) => (
+              <span
+                key={screen.src}
+                className="reel-sky"
+                style={{ backgroundImage: screen.sky, opacity: i === index ? 1 : 0 }}
+              />
+            ))}
           </div>
+
+          <div className="reel-phone">
+            <div className="reel-frame">
+              <div className="reel-screen">
+                {shots}
+                <span className="reel-island" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="reel-window">
+          <div className="reel-bar" aria-hidden="true">
+            <span className="reel-lights">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="reel-url">{url}</span>
+          </div>
+          <div className="reel-screen">{shots}</div>
         </div>
-      </div>
+      )}
 
       <p className="overlay-pill featured-chip">
         <span className="status-dot" aria-hidden="true" />
@@ -264,7 +290,7 @@ function PhoneReel({ screens }) {
         </span>
       </p>
 
-      <div className="overlay-pill reel-controls" role="group" aria-label="Deni screens">
+      <div className="overlay-pill reel-controls" role="group" aria-label={`${name} screens`}>
         {screens.map((screen, i) => (
           <button
             key={screen.src}
@@ -465,7 +491,7 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
           </div>
         </div>
 
-        {/* ── Featured: Deni ─────────────────────────────────────── */}
+        {/* ── Featured project (see `featured` in portfolio.js) ──── */}
         <motion.article
           ref={featuredRef}
           variants={rise}
@@ -478,15 +504,19 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
                 <img
                   src={featuredLoad ? featured.logo : undefined}
                   alt=""
-                  className="featured-logo"
+                  className={`featured-logo is-${featured.logoKind}`}
                   width="40"
                   height="40"
                 />
                 Featured project
               </p>
               <p className="award-pill">
-                <Smartphone size={16} strokeWidth={2} aria-hidden="true" />
-                {featured.status}
+                {featured.award ? (
+                  <Trophy size={16} strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Smartphone size={16} strokeWidth={2} aria-hidden="true" />
+                )}
+                {featured.award ?? featured.status}
               </p>
             </div>
 
@@ -503,43 +533,68 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
             </ul>
 
             <div className="featured-actions">
-              <a
-                href={featured.appStore}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-mint"
-                onClick={() => posthog.capture('project_app_store_opened', { project_slug: featured.slug, source: 'featured' })}
-              >
-                Get it on the App Store
-                <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-              <button
-                type="button"
-                className="btn btn-line"
-                onClick={() => {
-                  setFilmOpen(true)
-                  posthog.capture('project_film_played', { project_slug: featured.slug, source: 'featured' })
-                }}
-              >
-                <Play size={16} strokeWidth={0} fill="currentColor" aria-hidden="true" />
-                Watch the film
-              </button>
-              <a href={featured.story} className="btn btn-line" onClick={openStory}>
-                Read the story
-                <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
-              </a>
+              {featured.appStore ? (
+                <a
+                  href={featured.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-mint"
+                  onClick={() => posthog.capture('project_app_store_opened', { project_slug: featured.slug, source: 'featured' })}
+                >
+                  Get it on the App Store
+                  <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                featured.live && (
+                  <a
+                    href={featured.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-mint"
+                    onClick={() => posthog.capture('project_demo_opened', { project_slug: featured.slug, source: 'featured' })}
+                  >
+                    {featured.liveLabel}
+                    <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                )
+              )}
+              {featured.film && (
+                <button
+                  type="button"
+                  className="btn btn-line"
+                  onClick={() => {
+                    setFilmOpen(true)
+                    posthog.capture('project_film_played', { project_slug: featured.slug, source: 'featured' })
+                  }}
+                >
+                  <Play size={16} strokeWidth={0} fill="currentColor" aria-hidden="true" />
+                  Watch the film
+                </button>
+              )}
+              {featured.story && (
+                <a href={featured.story} className="btn btn-line" onClick={openStory}>
+                  Read the story
+                  <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 
-          <PhoneReel screens={featured.screens} />
+          <FeaturedReel
+            screens={featured.screens}
+            device={featured.device}
+            url={featured.url}
+            name={featured.name}
+          />
         </motion.article>
 
         {/* ── Hobbies, beside where to find me and what I work on ── */}
         <HeroDesk variants={rise} />
       </motion.div>
 
-      <FilmPlayer film={featured.film} open={filmOpen} onClose={closeFilm} />
+      {featured.film && <FilmPlayer film={featured.film} open={filmOpen} onClose={closeFilm} />}
     </section>
   )
 }

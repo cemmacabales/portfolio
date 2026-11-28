@@ -10,7 +10,7 @@
 ## EXPERIENCE
 **Artisam Labs — Centient**
 *Lead Developer (Contract) | Next.js, TypeScript, PostgreSQL, Prisma, Redis, Stellar SDK* | Sep. 2026 - Present
-* Lead the build of Centient, a human-feedback platform that won a $5,000 Instawards grant: contributors rank AI answers and are paid in USDC on Stellar, with gold tasks and agreement checks guarding quality.
+* Lead the build of Centient, a human-feedback platform that won $10,000 in Instawards grants: contributors rank AI answers and are paid in USDC on Stellar, with gold tasks and agreement checks guarding quality.
 * Replaced withdrawals with instant per-answer payouts after 8 of 10 balances sat stuck under the 1 USDC minimum.
 * Secured payouts with 2-of-3 multisig co-signing, plus a CI race test proving zero double-pays.
 

@@ -1,4 +1,11 @@
 import CentientHome from '../assets/centient/home.webp'
+import CentientRank from '../assets/centient/rank.webp'
+import CentientPaid from '../assets/centient/paid.webp'
+import CentientAccount from '../assets/centient/account.webp'
+import CentientHome800 from '../assets/centient/home-800.webp'
+import CentientRank800 from '../assets/centient/rank-800.webp'
+import CentientPaid800 from '../assets/centient/paid-800.webp'
+import CentientAccount800 from '../assets/centient/account-800.webp'
 import BlocklabsLogo from '../assets/blocklabs.png'
 import PinkRaftLogo from '../assets/pinkraft.svg'
 import PoseEstimationImage from '../assets/Pose Estimation.webp'
@@ -29,7 +36,7 @@ import SpiderMan2Cover from '../assets/games/spiderman-2.webp'
 import Gt7Cover from '../assets/games/gt7.webp'
 import RagnarokCover from '../assets/games/ragnarok.webp'
 import { barongPhoto, gradPhoto } from './photos'
-import { centientOwl as CentientOwl } from './centient'
+import { centientOwl as CentientOwl, centientStory } from './centient'
 import { deniAppStore, deniFilm, deniIcon, deniShots, deniStory } from './deni'
 
 import pythonIcon from 'devicon/icons/python/python-plain.svg'
@@ -176,16 +183,68 @@ export const workflow = [
   },
 ]
 
-// The hero's featured project. `screens` are frames of the real app on an
-// iPhone, in the order the App Store shows them; `sky` is the backdrop behind
-// the phone for that screen, taken from the app's own sky at that hour.
-export const featured = {
+// The hero's featured project, one of FEATURES. Switching is a one-word change
+// at the bottom: each entry carries everything its tile needs. `device` picks
+// the frame: 'browser' is a window that bleeds off the panel's corner, 'phone'
+// an iPhone centered on a sky. The first link among `appStore` and `live` is
+// the mint button; `film` and `story` follow as line buttons.
+const FEATURES = {}
+
+// Centient: screens of the beta in the order a contributor meets them.
+FEATURES.centient = {
+  slug: 'centient',
+  name: 'Centient',
+  tagline: 'Train AI, cent by cent.',
+  award: '$10,000 in Instawards grants',
+  logo: CentientOwl,
+  logoKind: 'mark',
+  device: 'browser',
+  url: 'beta.centient.work',
+  screens: [
+    {
+      src: CentientHome,
+      srcSet: `${CentientHome800} 800w, ${CentientHome} 1600w`,
+      caption: 'Sign in with a Stellar wallet',
+      alt: 'Centient home screen: “Train AI, cent by cent.” with a Connect Freighter button',
+    },
+    {
+      src: CentientRank,
+      srcSet: `${CentientRank800} 800w, ${CentientRank} 1600w`,
+      caption: 'Pick the better answer, say why',
+      alt: 'A Centient task with response A selected and the reason typed in',
+    },
+    {
+      src: CentientPaid,
+      srcSet: `${CentientPaid800} 800w, ${CentientPaid} 1600w`,
+      caption: 'Paid per accepted answer, on-chain',
+      alt: 'Centient confirming “+0.25 USDC on its way” after an answer is accepted',
+    },
+    {
+      src: CentientAccount,
+      srcSet: `${CentientAccount800} 800w, ${CentientAccount} 1600w`,
+      caption: 'Every payout tracked to confirmed',
+      alt: 'Centient account sheet: 0.5 USDC earned, two submissions marked confirmed',
+    },
+  ],
+  pitch:
+    'People rank pairs of AI answers and get paid in USDC on Stellar the moment an answer is accepted, with no bank account and nothing to cash out. Quality guards catch spam and bias, and every payout is co-signed from a multisig account that no single key can drain.',
+  stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stellar'],
+  live: 'https://beta.centient.work',
+  liveLabel: 'Try the beta',
+  story: centientStory,
+}
+
+// Deni: frames of the real app on an iPhone, in the order the App Store shows
+// them; `sky` is the backdrop behind the phone for that screen, taken from the
+// app's own sky at that hour.
+FEATURES.deni = {
   slug: 'deni',
   name: 'Deni',
   tagline: 'Every dose for today, in one pack.',
   status: 'Out now on iPhone',
   appStore: deniAppStore,
   logo: deniIcon,
+  logoKind: 'icon',
   screens: [
     {
       ...deniShots.today,
@@ -228,13 +287,38 @@ export const featured = {
   pitch:
     'My dad started maintenance meds early, and my mom keeps him on track. Deni is that reminder for anyone without someone like that: today’s doses on one pack, a nudge when one is due, a journal of how you feel, and your week on one page to share with your doctor. Everything stays on your iPhone, with no account and no tracking.',
   stack: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+  device: 'phone',
   film: deniFilm,
   story: deniStory,
 }
 
+export const featured = FEATURES.centient
+
 // Order is the order shown in "Selected work". `metrics` are real results
 // from the papers and write-ups; leave the array empty rather than invent one.
 export const projects = [
+  {
+    slug: 'centient',
+    name: 'Centient',
+    category: 'Full-stack · USDC on Stellar',
+    year: '2026',
+    image: CentientHome,
+    thumb: CentientThumb,
+    imageAlt: 'Centient home screen: “Train AI, cent by cent.” with a Connect Freighter button',
+    summary:
+      'A human-feedback platform for AI teams: contributors compare two AI answers, say why one is better, and are paid in USDC on Stellar as soon as the answer is accepted. Gold tasks, rate limits, and agreement checks keep the rankings honest. Payouts are co-signed from a multisig account, and after most balances sat stuck below the old withdrawal minimum, the Withdraw button went away: every accepted answer now pays the wallet directly.',
+    metrics: [
+      { value: '$10,000', label: 'in Instawards grants, across two sprints' },
+      { value: '2 of 3', label: 'keys co-sign every payout, enforced in CI' },
+    ],
+    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Stellar SDK', 'Redis', 'Railway'],
+    links: {
+      demo: 'https://beta.centient.work',
+      code: 'https://github.com/cemmacabales/centient',
+    },
+    demoLabel: 'Try the beta',
+    story: centientStory,
+  },
   {
     // The cover frames real iOS screens in Apple's iPhone 18 Pro bezel. The
     // film is the 108-second promo, played from the row (see FilmPlayer).
@@ -255,27 +339,6 @@ export const projects = [
     film: deniFilm,
     // A blog post that tells the project's story (see src/blog/).
     story: deniStory,
-  },
-  {
-    slug: 'centient',
-    name: 'Centient',
-    category: 'Full-stack · USDC on Stellar',
-    year: '2026',
-    image: CentientHome,
-    thumb: CentientThumb,
-    imageAlt: 'Centient home screen: “Train AI, cent by cent.” with a Connect Freighter button',
-    summary:
-      'A human-feedback platform for AI teams: contributors compare two AI answers, say why one is better, and are paid in USDC on Stellar as soon as the answer is accepted. Gold tasks, rate limits, and agreement checks keep the rankings honest. Payouts are co-signed from a multisig account, and after most balances sat stuck below the old withdrawal minimum, the Withdraw button went away: every accepted answer now pays the wallet directly.',
-    metrics: [
-      { value: '$5,000', label: 'Instawards grant' },
-      { value: '2 of 3', label: 'keys co-sign every payout, enforced in CI' },
-    ],
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Stellar SDK', 'Redis', 'Railway'],
-    links: {
-      demo: 'https://beta.centient.work',
-      code: 'https://github.com/cemmacabales/centient',
-    },
-    demoLabel: 'Try the beta',
   },
   {
     slug: 'edge-coach',
@@ -473,7 +536,7 @@ export const experience = [
     tagline: 'Human-feedback labeling, paid in USDC on Stellar',
     date: '2026',
     logo: CentientOwl,
-    proof: '$5,000 Instawards grant',
+    proof: '$10,000 in Instawards grants',
     points: [
       'People compare two AI answers, say why one is better, and are paid in USDC the moment the answer is accepted.',
       'No bank account and nothing to cash out: each payout lands in the contributor’s own Stellar wallet.',

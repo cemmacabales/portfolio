@@ -32,7 +32,7 @@ Carl is open to full-time employment, freelance/contract work, and research coll
 ## Experience
 
 **Lead Developer (Contract), Artisam Labs** (Sep 2026 – present)
-- Leads the build of Centient (see below) through a four-week Instawards sprint, with a reviewed deliverable and a QA gate every week
+- Leads the build of Centient (see below) through two four-week Instawards sprints ($5,000 each), with a reviewed deliverable and a QA gate every week
 - Replaced balance-and-withdraw with a payout for every accepted answer, after 8 of 10 contributor balances sat stuck under the 1 USDC minimum
 - Every payout is co-signed 2 of 3 from a multisig account, and a CI test races concurrent payouts to prove zero double-pays
 - Wrote the beta tester guides for desktop, Android, and iOS, plus the script for tester interviews
@@ -87,15 +87,15 @@ Carl is open to full-time employment, freelance/contract work, and research coll
 
 ## Software Development Projects
 
-**Centient — Train AI, cent by cent** (2026)
-- Won a $5,000 USD Instawards grant
+**Centient — Train AI, cent by cent** (2026, Carl's featured project)
+- Won two Stellar Instawards grants, $5,000 USD each and $10,000 USD in all: the first funded the instant USDC payout rail, the second a follow-on sprint
 - Human-feedback data labeling platform: contributors compare two AI answers, explain which is better, and are paid in USDC on Stellar as soon as the answer is accepted — no bank account needed
 - Quality guards: gold tasks, rate limiting, spam and bias detection, inter-annotator agreement
 - Payouts are co-signed from a multisig account that no single key can drain; after 8 of 10 balances were stuck under the old 1 USDC withdrawal minimum, the Withdraw button was removed and every accepted answer now pays the contributor's wallet directly
 - Tech: Next.js, React, TypeScript, PostgreSQL, Prisma, Stellar SDK, Freighter/Albedo wallets, Redis, Sentry, Railway
 - Beta: https://beta.centient.work · Code: https://github.com/cemmacabales/centient
 
-**Deni — Medication tracker for iPhone** (Oct 2026; Carl's featured project)
+**Deni — Medication tracker for iPhone** (Oct 2026)
 - Out now on the App Store: https://apps.apple.com/us/app/deni-medication-tracker/id6821553110
 - Why it exists: Carl's dad started maintenance meds early in life, and Carl's mom keeps him on track. Not everyone has someone like that, so Deni is meant to be that reminder for people who don't, or for anyone who wants something dependable to lean on. Don't call it "inspired by" his dad
 - Highlights: a medication cabinet with every med drawn to look like the real pill, a mood and symptom journal, and Insights that turns the week into a report to share with a doctor
@@ -104,7 +104,7 @@ Carl is open to full-time employment, freelance/contract work, and research coll
 - Add a med by picking its shape and colors so it looks like the real pill; a mood and symptom journal lists the doses taken before each entry
 - Insights lines up a week of doses, mood, and symptoms; the week becomes a one-page PDF report to share with a doctor
 - No accounts and no server: everything is saved on the phone. It helps people keep track and gives no medical advice
-- Has a 1:48 promo film, playable from the featured tile at the top of the page and from its row in Selected work
+- Has a 1:48 promo film, playable from its row in Selected work
 - Tech: React Native, Expo, TypeScript, SQLite on the device
 - The code is private, so there's no public repo to link
 

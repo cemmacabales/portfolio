@@ -548,7 +548,7 @@
   }
 }
 
-/* ── Featured: Deni ─────────────────────────────────────────── */
+/* ── Featured project ────────────────────────────────────────── */
 .tile-featured {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -580,13 +580,25 @@
   color: var(--ink-2);
 }
 
-/* An app icon: the art fills the squircle, with a hairline to lift it off the tile. */
 .featured-logo {
   width: 40px;
   height: 40px;
+}
+
+/* An app icon: the art fills the squircle, with a hairline to lift it off the tile. */
+.featured-logo.is-icon {
   border-radius: 9px;
   box-shadow: 0 0 0 1px var(--line);
   object-fit: cover;
+}
+
+/* A mark (Centient's owl): set on a light chip, whole. */
+.featured-logo.is-mark {
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: oklch(0.985 0.004 175);
+  object-fit: contain;
 }
 
 .award-pill {
@@ -664,7 +676,63 @@
     var(--tile-sunk);
 }
 
-/* ── Deni reel: an iPhone that rises out of the bottom edge ─── */
+/* ── Browser reel: a window that bleeds off the corner ──────── */
+.reel-window {
+  position: absolute;
+  top: 17%;
+  left: 7%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: oklch(0.985 0.002 175);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--line);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.reel-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid oklch(0.2 0.01 175 / 0.08);
+  background: oklch(0.955 0.004 175);
+}
+
+.reel-lights {
+  display: flex;
+  gap: 6px;
+}
+
+.reel-lights i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: oklch(0.82 0.006 175);
+}
+
+.reel-url {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: oklch(0.99 0.002 175);
+  font-size: 0.75rem;
+  color: oklch(0.36 0.01 175);
+}
+
+.reel-window .reel-screen {
+  position: relative;
+  aspect-ratio: 1600 / 1073;
+  background: #f8f9fb;
+}
+
+.reel-window .reel-shot {
+  object-position: 0 0;
+}
+
+/* ── Phone reel: an iPhone centered on a sky ──────────────────── */
 .reel-skies,
 .reel-sky {
   position: absolute;
@@ -703,7 +771,7 @@
     0 40px 60px -24px oklch(0 0 0 / 0.55);
 }
 
-.reel-screen {
+.reel-phone .reel-screen {
   position: relative;
   aspect-ratio: 1320 / 2868;
   overflow: hidden;
@@ -843,6 +911,10 @@
   .tile-featured:hover .reel-phone {
     transform: translateY(-10px);
   }
+
+  .tile-featured:hover .reel-window {
+    transform: translate(-10px, -8px);
+  }
 }
 
 /* ── Beside About: Socials over My setup ─────────────────────── */
@@ -889,6 +961,11 @@
     aspect-ratio: 16 / 10;
   }
 
+  .reel-window {
+    top: 15%;
+    left: 6%;
+    width: 104%;
+  }
 }
 
 @media (max-width: 760px) {
@@ -950,12 +1027,30 @@
     bottom: auto;
   }
 
-  .featured-visual {
+  .featured-visual.is-phone {
     aspect-ratio: 3 / 4;
   }
 
-  /* No room beside the caption at phone width, so the controls sit under the phone. */
+  .featured-visual.is-browser {
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .reel-window {
+    top: 18%;
+    left: 6%;
+    width: 112%;
+  }
+
+  /* No room beside the caption at phone width: the controls drop to the
+     bottom, under the phone or into the window's corner. */
   .reel-controls {
+    top: auto;
+    right: auto;
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .is-phone .reel-controls {
     top: auto;
     right: auto;
     bottom: 16px;
@@ -982,6 +1077,7 @@
   }
 
   .reel-phone,
+  .reel-window,
   .reel-sky,
   .reel-pip,
   .gh-arrow,
@@ -993,6 +1089,7 @@
   }
 
   .tile-featured:hover .reel-phone,
+  .tile-featured:hover .reel-window,
   .tile-gh:hover .gh-arrow,
   .tile-resume:hover .resume-badge {
     transform: none;

@@ -237,7 +237,7 @@ export function markReady(task) {
     settleIfShown('resume', '.resume-sheet', [{ src: ResumePage }])
     settleIfShown('featured', '.reel-screen', [
       { src: featured.logo },
-      ...featured.screens.map((screen) => ({ ...screen, sizes: REEL_SIZES })),
+      ...featured.screens.map((screen) => ({ ...screen, sizes: REEL_SIZES[featured.device] })),
     ])
   }
 
