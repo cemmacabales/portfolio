@@ -4,8 +4,8 @@ import { ArrowUpRight, ArrowDown, ArrowRight, Github, Smartphone, Trophy, Pause,
 import ShapeWaves from './ShapeWaves'
 import HeroDesk from './HeroDesk'
 import AssistantTile from './AssistantTile'
-import LivingGradient from './LivingGradient'
 import FilmPlayer from './FilmPlayer'
+import LocalTime from './LocalTime'
 import ResumePage from '../assets/resume-page.webp'
 import { profile, featured } from '../data/portfolio'
 import { barongPhoto, gradPhoto, PORTRAIT_SIZES, REEL_SIZES } from '../data/photos'
@@ -179,7 +179,7 @@ const SHOT_SIZE = { browser: [1600, 1073], phone: [800, 1738] }
 
 // `device` is 'browser' (a window bleeding off the corner) or 'phone' (an
 // iPhone centered on a sky that follows the screen).
-function FeaturedReel({ screens, device, url, name }) {
+function FeaturedReel({ screens, device, url, name, logo, logoKind }) {
   const ref = useRef(null)
   const inView = useInView(ref, { amount: 0.35 })
   const reduce = useReducedMotion()
@@ -272,8 +272,10 @@ function FeaturedReel({ screens, device, url, name }) {
         </div>
       )}
 
+      {/* The app's own icon heads the caption, as on a notification: the line is
+          the product talking about the screen it's showing. */}
       <p className="overlay-pill featured-chip">
-        <span className="status-dot" aria-hidden="true" />
+        <img src={logo} alt="" className={`chip-app is-${logoKind}`} width="22" height="22" />
         <span className="chip-roll">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
@@ -396,8 +398,8 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
               </div>
             )}
             <p className="glass chip status-chip" data-sheen>
-              <span className="status-dot" aria-hidden="true" />
               Open to AI/ML and software roles
+              <LocalTime className="status-time" timeZone={profile.timeZone} place="in Manila" />
             </p>
 
             <div className="main-text">
@@ -447,7 +449,6 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
               className="tile tile-resume"
               onClick={() => posthog.capture('resume_downloaded')}
             >
-              <LivingGradient className="duo-sky" />
               <span className="resume-stack" aria-hidden="true">
                 <span className="resume-under" />
                 <img
@@ -475,7 +476,6 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
               rel="noopener noreferrer"
               className="tile tile-gh"
             >
-              <LivingGradient className="duo-sky" />
               <span className="gh-top">
                 <Github size={30} strokeWidth={1.6} aria-hidden="true" />
                 <span className="gh-arrow" aria-hidden="true">
@@ -587,6 +587,8 @@ export default function HeroBento({ theme, showField, onAskAssistant }) {
             device={featured.device}
             url={featured.url}
             name={featured.name}
+            logo={featured.logo}
+            logoKind={featured.logoKind}
           />
         </motion.article>
 

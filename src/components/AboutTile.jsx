@@ -4,6 +4,7 @@ import { about } from '../data/portfolio'
 import { useCycle, usePageVisible } from '../hooks/useCycle'
 import { useBooted } from '../hooks/useBooted'
 import { Hoops, Lift, Games, Music, KDrama, Dogs, Cube } from './HobbyScenes'
+import memoji from '../assets/memoji-assistant.webp'
 import './AboutTile.css'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -98,7 +99,10 @@ export default function AboutTile({ variants }) {
         </AnimatePresence>
 
         <p className="overlay-pill about-chip">
-          <span className="status-dot" />
+          {/* Carl's face on the caption: these are his notes on his own time. */}
+          <span className="chip-face" aria-hidden="true">
+            <img src={memoji} alt="" width="288" height="288" draggable="false" />
+          </span>
           <span className="chip-roll">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
