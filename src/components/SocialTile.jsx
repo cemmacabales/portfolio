@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion' // eslint-disable-line no-unused-vars
 import { socials } from '../data/portfolio'
+import LivingGradient from './LivingGradient'
 import './SocialTile.css'
 
-// Brand marks, drawn white on each app's own color. The LinkedIn and
+// Brand marks, drawn white on each app's own living gradient. The LinkedIn and
 // Facebook paths are the official marks (via Simple Icons); Instagram's
 // glyph is simple enough to draw.
 function InstagramGlyph() {
@@ -57,6 +58,9 @@ export default function SocialTile({ variants }) {
                 className={`social social-${item.id}`}
                 aria-label={`${item.verb} on ${item.name}: ${item.handle} (opens in a new tab)`}
               >
+                <LivingGradient className="social-sky">
+                  <span className="social-light" />
+                </LivingGradient>
                 <span className="social-top" aria-hidden="true">
                   <span className="social-glyph">
                     <Glyph />

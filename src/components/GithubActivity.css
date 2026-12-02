@@ -285,3 +285,160 @@
     animation: none;
   }
 }
+
+/*
+ * Live caption: one line about the calendar under it, every five seconds,
+ * while the calendar lights the days it names and lets the rest recede. The
+ * line rolls up out of a clipped slot, like the captions on the hero reels.
+ */
+.gh-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 16px;
+  margin-top: auto;
+}
+
+/* The caption belongs to the calendar, so the two sit together at the foot. */
+.gh-live + .gh-cal {
+  flex: none;
+}
+
+.gh-live-stage {
+  display: grid;
+  overflow: hidden;
+  /* Room for the meta line and two lines of text, so nothing below moves. */
+  min-height: calc(1.35em * 0.8 + 2px + 2 * 1.4em);
+  font-size: var(--text-sm);
+}
+
+.gh-live-line {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gh-live-line.is-in {
+  animation: gh-live-in 0.6s var(--ease-out) both;
+}
+
+.gh-live-line.is-out {
+  animation: gh-live-out 0.45s var(--ease-out) both;
+}
+
+@keyframes gh-live-in {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+
+@keyframes gh-live-out {
+  to {
+    opacity: 0;
+    transform: translateY(-70%);
+  }
+}
+
+.gh-live-meta {
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-live-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.gh-live-lines {
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-live-add {
+  color: var(--accent);
+}
+
+:root[data-theme='dark'] .gh-live-add {
+  color: var(--mint);
+}
+
+.gh-live-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  line-height: 1;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-live-pause {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gh-live-pause:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gh-live-pause:hover {
+    border-color: var(--line-strong);
+    background: color-mix(in oklch, var(--ink) 5%, var(--tile));
+  }
+}
+
+/* The days the caption names stay lit; the rest of the year recedes. Reading
+   the calendar yourself (hover, keyboard) brings it all back. */
+.gh-day {
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.gh-scroll[data-spot='true'] .gh-day:not([data-spot]) {
+  opacity: 0.28;
+}
+
+.gh-scroll[data-spot='true']:is(:hover, :focus-visible) .gh-day {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-live-line.is-in,
+  .gh-live-line.is-out {
+    animation: none;
+  }
+
+  .gh-live-line.is-out {
+    visibility: hidden;
+  }
+
+  .gh-day {
+    transition: none;
+  }
+}

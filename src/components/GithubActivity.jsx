@@ -1,8 +1,11 @@
-import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion' // eslint-disable-line no-unused-vars
 import { ArrowUpRight } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import { useGithubActivity } from '../hooks/useGithubActivity'
+import { usePageVisible } from '../hooks/useCycle'
+import GithubLive from './GithubLive'
+import { buildLiveCards } from './githubLiveCards'
 import './GithubActivity.css'
 
 const fmtNum = new Intl.NumberFormat('en-US')
@@ -80,7 +83,7 @@ const EMPTY_WEEKS = Array.from({ length: 53 }, () => ({
   cells: Array.from({ length: 7 }, (_, weekday) => ({ weekday })),
 }))
 
-const Calendar = memo(function Calendar({ weeks, live, label, onActive }) {
+const Calendar = memo(function Calendar({ weeks, live, label, onActive, spot }) {
   const scroller = useRef(null)
   // Stays on the newest week until the visitor scrolls back through the year.
   const pinned = useRef(true)
@@ -112,6 +115,16 @@ const Calendar = memo(function Calendar({ weeks, live, label, onActive }) {
       el.removeEventListener('scroll', onScroll)
     }
   }, [weeks])
+
+  // The caption above names some days; light those and let the rest recede.
+  // Data attributes set by hand, so the year's cells don't re-render each turn.
+  useEffect(() => {
+    const root = scroller.current
+    const lit = (spot ?? []).map((i) => root.querySelector(`[data-i="${i}"]`)).filter(Boolean)
+    lit.forEach((el) => (el.dataset.spot = ''))
+    root.dataset.spot = lit.length > 0
+    return () => lit.forEach((el) => delete el.dataset.spot)
+  }, [spot, weeks])
 
   const last = weeks.length - 1
   const lastDay = weeks[last].cells.at(-1).i
@@ -159,16 +172,29 @@ const Calendar = memo(function Calendar({ weeks, live, label, onActive }) {
 export default function GithubActivity({ variants }) {
   const { status, data } = useGithubActivity()
   const summary = useMemo(() => (data ? summarize(data.days) : null), [data])
+  const liveCards = useMemo(
+    () => (summary ? buildLiveCards(summary.cells, data.feed, profile.timeZone) : []),
+    [summary, data]
+  )
   const [active, setActive] = useState(null)
 
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.4 })
+  const onScreen = useInView(ref, { amount: 0.3 })
+  const pageVisible = usePageVisible()
+  const [pointerIn, setPointerIn] = useState(false)
+  const [focusIn, setFocusIn] = useState(false)
+  const [spot, setSpot] = useState(null)
+  const onSpot = useCallback((next) => setSpot(next), [])
 
   const handle = profile.github.replace(/^https?:\/\//, '')
   const today = summary?.cells.at(-1)
   // GitHub's calendar can end a day behind Manila; only call it today when it is.
   const localDay = new Intl.DateTimeFormat('en-CA', { timeZone: profile.timeZone }).format(new Date())
-  const focus = active !== null && summary ? summary.cells[active] : null
+  // A hovered day wins; otherwise, when the caption lights a single day, the
+  // readout names that day's count.
+  const focusIndex = active ?? (spot?.length === 1 ? spot[0] : null)
+  const focus = focusIndex !== null && summary ? summary.cells[focusIndex] : null
 
   const meta = []
   if (summary) {
@@ -191,7 +217,13 @@ export default function GithubActivity({ variants }) {
     <motion.article ref={ref} variants={variants} className="tile tile-github">
       <h3 className="tile-head">GitHub activity</h3>
 
-      <div className="tile-body gh-body">
+      <div
+        className="tile-body gh-body"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setPointerIn(true)}
+        onPointerLeave={() => setPointerIn(false)}
+        onFocus={(e) => setFocusIn(e.target.matches(':focus-visible'))}
+        onBlur={() => setFocusIn(false)}
+      >
         <div className="gh-summary">
           {status === 'ready' && (
             <>
@@ -222,12 +254,22 @@ export default function GithubActivity({ variants }) {
           )}
         </div>
 
+        {status === 'ready' && (
+          <GithubLive
+            cards={liveCards}
+            visible={inView && onScreen}
+            hold={pointerIn || focusIn || !pageVisible}
+            onSpot={onSpot}
+          />
+        )}
+
         <div className="gh-cal">
           <Calendar
             weeks={summary?.weeks ?? EMPTY_WEEKS}
             live={inView && status === 'ready'}
             label={label}
             onActive={setActive}
+            spot={spot}
           />
           <div className="gh-readout">
             <p className="gh-focus" aria-hidden="true">
